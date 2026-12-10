@@ -8,27 +8,31 @@ Guidance for AI coding agents working on this repository.
 
 ## Architecture
 
-- `index.html` is the entire app: a self-contained, single-page, mobile-responsive site with **no build step, no dependencies, and no frameworks**. Keep it that way unless the owner explicitly requests a migration.
-- All entries live in the `ENTRIES` array inside `index.html` (search for `var ENTRIES`). Each entry has exactly five fields:
-  - `title` (string) — large bold card title
+- `index.html` is the directory and `books.html` is the book list. Both are static, mobile-responsive pages with **no build step, no dependencies, and no frameworks**. Keep it that way unless the owner explicitly requests a migration. `books.html` repeats the same color tokens, type, and header as `index.html`; change colors only in both places, via the tokens.
+- All entries live in the `ENTRIES` array inside `index.html` (search for `var ENTRIES`). Each entry has five required fields and one optional field:
+  - `title` (string) — large bold card title. Use the most authoritative name. Nicknames, shorthand, and colloquial names go in `aka`, not the title.
   - `type` (string) — one of: `Law`, `Effect`, `Principles`, `Concept`, `Paradox`
   - `domain` (string) — one of: `Mind & Behavior`, `Systems & Tech`, `Politics & Society`, `Science & Physics`, `Media & Society`, `Philosophy & Logic`
   - `definition` (string) — concise 1–2 sentence definition
   - `source` (string) — trusted external URL opened in a new tab by the "Authoritative Source" button
-- Filtering model: a fixed header holds a real-time fuzzy search input plus two filter axes (Type and Domain). Search and both filters combine. The fuzzy match is substring-first, then subsequence.
+  - `aka` (optional array of strings) — other names for the same entry. Rendered under the title as “Sometimes known as: X, Y” and included in search.
+- Books live in the `BOOKS` array in `books.js`, which both pages load, so there is one source of truth. Each book has `title`, `author`, `year`, a one-sentence `note` on why it matters, an optional `link` (publisher, Wikipedia, or Open Library), and `entries` (the entry titles it relates to). Essays, speeches, and papers are not books. Add a book only when it originated the concept, or is the canonical book-length treatment, and the title, author, and year have been checked.
+- Each card has a stable id, `entry-` plus `slugify(title)` from `books.js`. Each book has `book-` plus that same slug. An entry with related books shows a “Further reading” list linking to those ids on `books.html`.
+- Filtering model: a fixed header holds a real-time fuzzy search input plus two filter axes (Type and Domain). Search and both filters combine. Search matches title, aka, definition, type, and domain. The fuzzy match is substring-first, then subsequence.
 
 ## Conventions
 
-- **Adding an entry:** append to the `ENTRIES` array keeping alphabetical order by title (apostrophes are ignored, so “Occam's Razor” precedes “O'Sullivan's Laws”); use the exact `type` and `domain` strings above so filters and tag colors continue to work; keep definitions to 1–2 sentences; link a genuinely authoritative source (encyclopedia, primary paper, or the originator's own writing).
+- **Adding an entry:** append to the `ENTRIES` array keeping alphabetical order by title (apostrophes are ignored, so “Occam's Razor” precedes “O'Sullivan's Laws”); use the exact `type` and `domain` strings above so filters and tag colors continue to work; keep definitions to 1–2 sentences; put nicknames in `aka` rather than the title; link a genuinely authoritative source (encyclopedia, primary paper, or the originator's own writing). If a verified book belongs with the entry, add it to `BOOKS` in `books.js` instead of inventing a second list.
 - **Style tokens** are CSS custom properties in `:root` (`--ink`, `--accent`, `--law`, `--effect`, `--principles`, `--concept`, `--paradox`, etc.) and the `.tag.type[data-type=...]` and `.tag.domain[data-domain=...]` rules. Change colors only via these tokens. All color pairs must maintain WCAG 2.2 AA contrast (4.5:1) — the current palette passes; re-verify before changing any color. The Paradox tag is white text on `--paradox` (`#92400E`).
 - **Accessibility is not optional:** preserve the skip link, `aria-pressed` filter buttons, `aria-live` result counter, labeled search input, visible focus styles, and new-tab links with `rel="noopener noreferrer"`.
 
 ## Definition of done
 
-1. `index.html` opens directly in a browser with zero console errors.
-2. Search + both filter axes still work and combine correctly.
-3. No color contrast regressions (WCAG AA).
-4. Commit messages are short, imperative, and describe the user-visible change.
+1. `index.html` and `books.html` open directly in a browser with zero console errors.
+2. Search + both filter axes still work and combine correctly, and search includes `aka`.
+3. Further reading links and the book-to-entry anchors land on the matching item.
+4. No color contrast regressions (WCAG AA).
+5. Commit messages are short, imperative, and describe the user-visible change.
 
 ## Colophon
 

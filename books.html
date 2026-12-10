@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Books — Laws &amp; Effects</title>
+<meta name="description" content="Books that originated an entry in Laws &amp; Effects, or that are the usual book-length treatment of one." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%234338CA'/%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg: #FAFAF7; --surface: #FFFFFF; --ink: #1A1A2E; --ink-soft: #55556B;
+    --line: #E6E6DE; --accent: #4338CA;
+    --law: #B91C1C; --effect: #0E7490; --principles: #4D7C0F; --concept: #7C3AED; --paradox: #92400E;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Inter, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  .serif { font-family: Georgia, "Times New Roman", serif; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  .site-header { position: sticky; top: 0; z-index: 10; background: rgba(250,250,247,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .header-top { max-width: 1080px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .logo { font-family: Georgia, serif; font-size: 20px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
+  .logo .amp { color: var(--accent); font-style: italic; }
+  .site-nav { display: flex; align-items: center; gap: 2px; }
+  .site-nav a { font-size: 14px; font-weight: 600; color: var(--ink-soft); text-decoration: none; padding: 6px 10px; border-radius: 8px; }
+  .site-nav a:hover { color: var(--accent); }
+  .site-nav a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
+
+  main { max-width: 1080px; margin: 0 auto; padding: 32px 24px 64px; }
+  .page-title { font-size: 32px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 8px; }
+  .lede { font-size: 16px; color: var(--ink-soft); max-width: 40rem; margin-bottom: 8px; }
+  .count { font-size: 13px; color: var(--ink-soft); margin-bottom: 16px; }
+  .count strong { color: var(--ink); }
+  .book-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 16px; max-width: 760px; }
+  .book { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 2px rgba(26,26,46,.04); scroll-margin-top: 6.5rem; }
+  .book h2 { font-family: Georgia, serif; font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
+  .byline { font-size: 14px; font-weight: 600; }
+  .note { font-family: Georgia, serif; font-size: 15.5px; color: var(--ink-soft); }
+  .related-label { font-family: Inter, system-ui, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+  .related-list { margin: 0; padding-left: 1.15em; }
+  .related-list a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .related-list a:hover { text-decoration: underline; }
+  .book .src { align-self: flex-start; font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+  .book .src:hover { border-bottom-color: var(--accent); }
+  .footer { text-align: center; font-size: 12px; color: var(--ink-soft); font-style: italic; margin-top: 48px; }
+  .skip-link { position: absolute; left: 8px; top: 8px; z-index: 50; background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; }
+  .skip-link:not(:focus) { left: -9999px; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#book-list">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-top">
+    <div class="logo">Laws <span class="amp">&amp;</span> Effects</div>
+    <nav class="site-nav" aria-label="Site">
+      <a href="index.html">Entries</a>
+      <a href="books.html" aria-current="page">Books</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1 class="page-title serif">Books</h1>
+  <p class="lede">Books that originated an entry, or that are the usual book-length treatment of one.</p>
+  <p class="count" id="count" aria-live="polite"></p>
+  <ul class="book-list" id="book-list"></ul>
+  <p class="footer serif">Mapping the hidden rules of systems and the quirks of human nature.</p>
+</main>
+
+<script src="books.js"></script>
+<script>
+function el(tag, attrs, children) {
+  var node = document.createElement(tag);
+  attrs = attrs || {};
+  Object.keys(attrs).forEach(function (k) {
+    if (k === "text") node.textContent = attrs[k];
+    else node.setAttribute(k, attrs[k]);
+  });
+  (children || []).forEach(function (c) { node.appendChild(c); });
+  return node;
+}
+
+function renderBooks() {
+  var list = document.getElementById("book-list");
+  var count = document.getElementById("count");
+  var books = BOOKS.slice().sort(function (a, b) {
+    return slugify(a.title).localeCompare(slugify(b.title));
+  });
+
+  books.forEach(function (book) {
+    var related = el("ul", { class: "related-list" });
+    (book.entries || []).forEach(function (title) {
+      var link = el("a", { href: "index.html#entry-" + slugify(title) });
+      link.textContent = title;
+      related.appendChild(el("li", {}, [link]));
+    });
+    var parts = [
+      el("h2", { text: book.title }),
+      el("p", { class: "byline", text: book.author + " · " + book.year }),
+      el("p", { class: "note", text: book.note }),
+      el("p", { class: "related-label", text: "Related entries" }),
+      related
+    ];
+    if (book.link) {
+      var src = el("a", { class: "src", href: book.link, target: "_blank", rel: "noopener noreferrer" });
+      src.textContent = "About this book ";
+      src.appendChild(el("span", { "aria-hidden": "true", text: "→" }));
+      parts.push(src);
+    }
+    list.appendChild(el("li", { class: "book", id: "book-" + slugify(book.title) }, parts));
+  });
+
+  count.appendChild(document.createTextNode("Showing "));
+  count.appendChild(el("strong", { text: String(books.length) }));
+  count.appendChild(document.createTextNode(books.length === 1 ? " book" : " books"));
+}
+
+function revealHash() {
+  if (!location.hash) return;
+  var node = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (!node) return;
+  try {
+    node.scrollIntoView({ block: "start", behavior: "instant" });
+  } catch (err) {
+    node.scrollIntoView(true);
+  }
+}
+
+renderBooks();
+revealHash();
+window.addEventListener("load", revealHash);
+window.addEventListener("hashchange", revealHash);
+</script>
+</body>
+</html>

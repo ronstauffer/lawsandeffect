@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Laws &amp; Effects — Mapping the hidden rules of systems and the quirks of human nature</title>
 <meta name="description" content="A curated directory of mental models, systemic rules, and psychological quirks." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%234338CA'/%3E%3C/svg%3E" />
 <style>
   :root {
     --bg: #FAFAF7; --surface: #FFFFFF; --ink: #1A1A2E; --ink-soft: #55556B;
@@ -22,6 +23,10 @@
   .header-top { max-width: 1080px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
   .logo { font-family: Georgia, serif; font-size: 20px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
   .logo .amp { color: var(--accent); font-style: italic; }
+  .site-nav { display: flex; align-items: center; gap: 2px; }
+  .site-nav a { font-size: 14px; font-weight: 600; color: var(--ink-soft); text-decoration: none; padding: 6px 10px; border-radius: 8px; }
+  .site-nav a:hover { color: var(--accent); }
+  .site-nav a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
   .search-wrap { position: relative; flex: 1; min-width: 200px; }
   .search-wrap .icon { position: absolute; left: 11px; top: 10px; color: var(--ink-soft); font-size: 14px; }
   #site-search { width: 100%; border: 1px solid var(--line); background: var(--surface); font-size: 14px; padding: 9px 12px 9px 34px; color: var(--ink); border-radius: 10px; font-family: inherit; }
@@ -39,7 +44,7 @@
   .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; list-style: none; padding: 0; }
   @media (max-width: 900px) { .card-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 600px) { .card-grid { grid-template-columns: 1fr; } }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 2px rgba(26,26,46,.04); transition: box-shadow .15s ease, transform .15s ease; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 2px rgba(26,26,46,.04); transition: box-shadow .15s ease, transform .15s ease; scroll-margin-top: 16rem; }
   .card:hover { box-shadow: 0 6px 20px rgba(26,26,46,.10); transform: translateY(-2px); }
   .tag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .04em; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
   .tag.type { color: #fff; }
@@ -57,6 +62,11 @@
   .tag.domain[data-domain="Philosophy & Logic"] { background: #FAF5FF; color: #86198F; border-color: #86198F; }
   .card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .card h3 { font-family: Georgia, serif; font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+  .aka { font-size: 12.5px; line-height: 1.45; color: var(--ink-soft); }
+  .further-label { font-family: Inter, system-ui, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+  .further-list { margin: 0; padding-left: 1.15em; }
+  .further-list a { color: var(--accent); font-weight: 600; font-size: 13px; text-decoration: none; }
+  .further-list a:hover { text-decoration: underline; }
   .card p { font-family: Georgia, serif; font-size: 14.5px; color: var(--ink-soft); flex: 1; }
   .card .src { align-self: flex-start; font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
   .card .src:hover { border-bottom-color: var(--accent); }
@@ -72,6 +82,10 @@
 <header class="site-header">
   <div class="header-top">
     <div class="logo">Laws <span class="amp">&amp;</span> Effects</div>
+    <nav class="site-nav" aria-label="Site">
+      <a href="index.html" aria-current="page">Entries</a>
+      <a href="books.html">Books</a>
+    </nav>
     <div class="search-wrap">
       <label class="sr-only" for="site-search">Search laws, effects, principles, concepts, and paradoxes</label>
       <span class="icon" aria-hidden="true">&#128269;</span>
@@ -89,16 +103,21 @@
   <p class="footer serif">Mapping the hidden rules of systems and the quirks of human nature.</p>
 </main>
 
+<script src="books.js"></script>
 <script>
 var ENTRIES = [
+  { title: "90-Second Rule", type: "Principles", domain: "Mind & Behavior", definition: "Neuroanatomist Jill Bolte Taylor's claim that an emotion's chemical surge passes through the body in about 90 seconds, and that lingering feelings come from thoughts re-triggering it. A popular rule of thumb from her book My Stroke of Insight (2008), not an established finding; she cites no studies for the exact figure.", source: "https://www.psychologytoday.com/us/blog/the-right-mindset/202004/the-90-second-rule-builds-self-control" },
   { title: "AI Productivity Paradox", type: "Paradox", domain: "Systems & Tech", definition: "Named in a 2017 analysis by Brynjolfsson, Rock, and Syverson, the AI productivity paradox is the apparent gap between impressive AI capabilities and weak measured aggregate productivity growth. Proposed explanations include implementation lags, complementary investment, measurement problems, and overoptimistic expectations; it does not mean AI never improves productivity, and whether any such gap persists is a separate empirical question.", source: "https://www.nber.org/papers/w24001" },
   { title: "Arrow's Impossibility Theorem", type: "Concept", domain: "Politics & Society", definition: "With at least three alternatives, no rule that combines everyone's ranked preferences into a coherent collective ranking can satisfy all of Arrow's requirements for every possible preference profile. The result identifies unavoidable trade-offs among those requirements; it does not mean voting or democracy is impossible.", source: "https://plato.stanford.edu/entries/arrows-theorem/" },
   { title: "Asimov's Three Laws of Robotics", type: "Principles", domain: "Systems & Tech", definition: "Isaac Asimov's fictional robot principles, first stated in the 1942 story Runaround, rank duties as: do not injure a human or allow harm through inaction; obey human orders unless they conflict with the first; and preserve the robot unless that conflicts with the first or second. They are a literary device for stories about conflicts among those rules, not legislation or a proven safety specification.", source: "https://en.wikipedia.org/wiki/Three_Laws_of_Robotics" },
   { title: "Berkson's Paradox", type: "Paradox", domain: "Science & Physics", definition: "Selecting observations by a shared consequence of two characteristics can create or distort an association between them, so traits unrelated in the wider population can look related in the selected group. The direction depends on how selection works, and not every unrepresentative sample is an example.", source: "https://en.wikipedia.org/wiki/Berkson%27s_paradox" },
   { title: "Betteridge's Law of Headlines", type: "Law", domain: "Media & Society", definition: "An internet adage stating that any newspaper headline that ends in a question mark can be confidently answered by the word 'no.'", source: "https://en.wikipedia.org/wiki/Betteridge%27s_law_of_headlines" },
+  { title: "Brooks's Law", type: "Law", domain: "Systems & Tech", definition: "\"Adding manpower to a late software project makes it later.\" Fred Brooks, The Mythical Man-Month (1975): new people need ramp-up time, and each added person multiplies the communication paths.", source: "https://en.wikipedia.org/wiki/Brooks%27s_law" },
+  { title: "Burnt Toast Theory", type: "Concept", domain: "Mind & Behavior", definition: "An internet coping reframe, not a scientific theory: a small mishap or delay (like burning your toast) may have spared you something worse, so annoyances can be reframed as possibly protective. It spread from an April 2023 Instagram video, went viral on TikTok in 2023–24, and can shade into hindsight bias.", source: "https://en.wiktionary.org/wiki/burnt_toast_theory" },
   { title: "Chesterton's Fence", type: "Principles", domain: "Politics & Society", definition: "Before removing a law, custom, or other established arrangement, first understand why it was put there; not seeing a use is a reason to investigate, not an automatic reason to abolish it. Once that purpose is understood, change may still be justified if the purpose was bad, has become bad, or is no longer served.", source: "https://www.chesterton.org/taking-a-fence-down/" },
   { title: "Clarke's Three Laws", type: "Law", domain: "Systems & Tech", definition: "A trio of futuristic axioms formulated by writer Arthur C. Clarke, most famously stating that any sufficiently advanced technology is indistinguishable from magic.", source: "https://en.wikipedia.org/wiki/Clarke%27s_three_laws" },
   { title: "Conquest's Laws of Politics", type: "Law", domain: "Politics & Society", definition: "A trio of cynical observations stating that everyone is conservative on what they know best, any organization not explicitly right-wing becomes left-wing, and organizational behavior is best explained by assuming it is controlled by a secret cabal of its enemies.", source: "https://en.wikipedia.org/wiki/Conquest%27s_laws" },
+  { title: "Conway's Law", type: "Law", domain: "Systems & Tech", definition: "\"Organizations which design systems (in the broad sense used here) are constrained to produce designs which are copies of the communication structures of these organizations.\" Melvin Conway, \"How Do Committees Invent?\", Datamation, April 1968.", source: "https://www.melconway.com/Home/Committees_Paper.html" },
   { title: "Coolidge Effect", type: "Effect", domain: "Mind & Behavior", definition: "A biological phenomenon seen in mammals where males (and to a lesser extent females) exhibit renewed sexual interest when introduced to new receptive partners.", source: "https://en.wikipedia.org/wiki/Coolidge_effect" },
   { title: "Dunning-Kruger Effect", type: "Effect", domain: "Mind & Behavior", definition: "A cognitive bias where people with limited knowledge or competence in a specific domain greatly overestimate their own abilities.", source: "https://en.wikipedia.org/wiki/Dunning%E2%80%93Kruger_effect" },
   { title: "Easterlin Paradox", type: "Paradox", domain: "Politics & Society", definition: "The Easterlin paradox is the reported contrast between richer people tending to say they are happier at a given time and long-run national income growth not consistently bringing matching gains in average happiness. The long-run claim is disputed: other research finds happiness rising along with income.", source: "https://en.wikipedia.org/wiki/Easterlin_paradox" },
@@ -111,6 +130,7 @@ var ENTRIES = [
   { title: "Halo Effect", type: "Effect", domain: "Mind & Behavior", definition: "A cognitive bias where our overall impression of a person (such as their physical attractiveness) influences how we feel and think about their character or other unrelated traits.", source: "https://en.wikipedia.org/wiki/Halo_effect" },
   { title: "Intimacy Paradox (Ferguson's framing)", type: "Paradox", domain: "Mind & Behavior", definition: "In Rebecca Ferguson's framing, increasingly effortful attempts to manufacture desire can be felt as pressure, so a partner withdraws and pursuit increases. Her intimacy paradox is an informal name for that reinforcing pattern, drawn from personal and coaching experience, not a universal rule that effort destroys intimacy and not an established scientific finding.", source: "https://3000orgasms.substack.com/p/the-intimacy-paradox" },
   { title: "Jevons Paradox", type: "Paradox", domain: "Politics & Society", definition: "Making a resource more efficient to use can lower its effective cost and expand demand enough that total consumption rises rather than falls. This is the backfire case of the rebound effect, not an inevitable result of every efficiency improvement.", source: "https://onlinelibrary.wiley.com/doi/full/10.1111/jiec.13295" },
+  { title: "Knoll's Law of Media Accuracy", type: "Law", domain: "Media & Society", definition: "\"Everything you read in the newspapers is absolutely true, except for the rare story of which you happen to have firsthand knowledge.\" Named for journalist Erwin Knoll and popularized by U.S. Attorney General William French Smith in 1982, it is a close cousin of the Gell-Mann Amnesia Effect.", source: "https://en.wikipedia.org/wiki/Erwin_Knoll" },
   { title: "Leidenfrost Effect", type: "Effect", domain: "Science & Physics", definition: "A physical phenomenon where a liquid, in near contact with a surface significantly hotter than the liquid's boiling point, produces an insulating vapor layer that keeps that liquid from boiling rapidly.", source: "https://en.wikipedia.org/wiki/Leidenfrost_effect" },
   { title: "Mandela Effect", type: "Effect", domain: "Mind & Behavior", definition: "A phenomenon where a large group of people collectively share a vivid, identical false memory of an event or detail that never actually occurred.", source: "https://www.britannica.com/science/Mandela-effect" },
   { title: "MatPat Effect", type: "Effect", domain: "Mind & Behavior", definition: "A phenomenon where a niche topic, indie game, or obscure lore element experiences a massive, sudden surge in mainstream popularity and economic demand after being analyzed by a major internet influencer.", source: "https://en.wikipedia.org/wiki/MatPat" },
@@ -121,16 +141,18 @@ var ENTRIES = [
   { title: "Murphy's Law", type: "Law", domain: "Systems & Tech", definition: "Anything that can go wrong will go wrong, usually at the worst possible moment.", source: "https://en.wikipedia.org/wiki/Murphy%27s_law" },
   { title: "Occam's Razor", type: "Principles", domain: "Philosophy & Logic", definition: "Other things being equal, prefer the explanation that does not multiply entities or assumptions beyond necessity. Associated with William of Ockham, it is a rule of thumb for choosing among theories, not a proof that the simpler account is true.", source: "https://plato.stanford.edu/entries/simplicity/" },
   { title: "O'Sullivan's Laws", type: "Law", domain: "Politics & Society", definition: "Any organization or enterprise that is not explicitly right-wing will, over time, inevitably become left-wing as it grows.", source: "https://en.wikipedia.org/wiki/O%27Sullivan%27s_law" },
+  { title: "Paradox of Choice", type: "Paradox", domain: "Mind & Behavior", aka: ["Choice overload", "Overchoice"], definition: "Psychologist Barry Schwartz's argument that, past a point, more options make people less satisfied: choosing gets harder, and regret and expectations rise. Research on choice overload is mixed: a 2010 meta-analysis (Scheibehenne et al.) found an average effect near zero, later work (Chernev et al., 2015) found it depends on conditions such as decision complexity, and \"overchoice\" is Alvin Toffler's earlier term (Future Shock, 1970).", source: "https://en.wikipedia.org/wiki/The_Paradox_of_Choice" },
   { title: "Parkinson's Law", type: "Law", domain: "Systems & Tech", definition: "Work expands to fill the time available for its completion, meaning deadlines dictate how long a task takes rather than the work itself.", source: "https://en.wikipedia.org/wiki/Parkinson%27s_law" },
   { title: "Pascal's Wager", type: "Concept", domain: "Philosophy & Logic", definition: "Blaise Pascal argued that if there is even a small chance God exists and the reward of believing is infinite, it is prudent to wager for God, or at least to take steps that may lead to belief. The wager offers a practical reason to believe, not evidence that God exists, and it is open to objections such as the many-gods problem.", source: "https://plato.stanford.edu/entries/pascal-wager/" },
   { title: "Pluralistic Ignorance Effect", type: "Effect", domain: "Mind & Behavior", definition: "A social situation where a majority of group members privately reject a norm, but incorrectly assume that everyone else accepts it, leading them to go along with it publicly.", source: "https://en.wikipedia.org/wiki/Pluralistic_ignorance" },
   { title: "Poe's Law", type: "Law", domain: "Systems & Tech", definition: "Without a clear indicator of intent (like an emoji), it is impossible to create a parody of extreme views so obvious that it won't be mistaken by some readers for a sincere expression of those views.", source: "https://en.wikipedia.org/wiki/Poe%27s_law" },
   { title: "Prisoner's Dilemma", type: "Concept", domain: "Philosophy & Logic", definition: "A game in which each player gets a better payoff by defecting no matter what the other chooses, yet both would do better by cooperating than by both defecting. It models a conflict between individual incentives and a shared benefit; repeated encounters can create further reasons to cooperate, but they do not guarantee it.", source: "https://plato.stanford.edu/entries/prisoner-dilemma/" },
   { title: "Pygmalion Effect", type: "Effect", domain: "Mind & Behavior", definition: "A psychological phenomenon where higher expectations placed upon an individual lead to an increase in their performance and achievement.", source: "https://en.wikipedia.org/wiki/Pygmalion_effect" },
+  { title: "Revealed Preference", type: "Concept", domain: "Mind & Behavior", aka: ["Stated vs. revealed preferences", "Say–do gap"], definition: "Economist Paul Samuelson's idea, set out in \"A Note on the Pure Theory of Consumer's Behaviour\" (Economica, 1938), that people's preferences are best inferred from what they actually choose and pay for, not from what they say. Stated preferences, from surveys and hypothetical questions, often diverge from those choices: people tell surveys they would buy or pay for things they do not when the real choice comes, which economists call hypothetical bias and psychologists call the intention–behavior gap.", source: "https://en.wikipedia.org/wiki/Revealed_preference" },
   { title: "Romeo and Juliet Effect", type: "Effect", domain: "Mind & Behavior", definition: "The psychological phenomenon where romantic passion or attraction between two individuals intensifies when their relationship faces parental or external opposition.", source: "https://en.wikipedia.org/wiki/Romeo_and_Juliet_effect" },
   { title: "Search Engine Manipulation Effect (SEME)", type: "Effect", domain: "Politics & Society", definition: "The phenomenon where the biased ordering of search engine results significantly alters the preferences, opinions, and voting decisions of undecided users without their awareness.", source: "https://en.wikipedia.org/wiki/Search_engine_manipulation_effect" },
   { title: "Spacing Effect", type: "Effect", domain: "Mind & Behavior", definition: "Information is generally retained better when learning or practice is spread across separated sessions rather than massed into one session. The useful gap depends on the material and on how long it must be remembered; a longer gap is not always better, and spacing is distinct from retrieval practice.", source: "https://pubmed.ncbi.nlm.nih.gov/16719566/" },
-  { title: "Spotlight Effect", type: "Effect", domain: "Mind & Behavior", definition: "A psychological tendency to overestimate how much other people notice, judge, or think about our appearance, behavior, and mistakes.", source: "https://en.wikipedia.org/wiki/Spotlight_effect" },
+  { title: "Spotlight Effect", type: "Effect", domain: "Mind & Behavior", aka: ["Invisible Guest Theory"], definition: "A psychological tendency to overestimate how much other people notice, judge, or think about our appearance, behavior, and mistakes.", source: "https://en.wikipedia.org/wiki/Spotlight_effect" },
   { title: "Stockdale Paradox", type: "Paradox", domain: "Mind & Behavior", definition: "Named by Jim Collins from Admiral James Stockdale's account of surviving captivity, it means keeping faith that you will prevail in the end while facing the brutal facts of the present without denial. It is a leadership and resilience framing, not a formal logical paradox or a proven universal psychological law, and it rejects both deadline-tied false optimism and despair.", source: "https://www.jimcollins.com/concepts/Stockdale-Concept.html" },
   { title: "Streisand Effect", type: "Effect", domain: "Politics & Society", definition: "An unintended consequence where an attempt to hide, remove, or censor a piece of information inadvertently draws massive, widespread public attention to it.", source: "https://en.wikipedia.org/wiki/Streisand_effect" },
   { title: "Taj Mahal Effect", type: "Effect", domain: "Systems & Tech", definition: "A business and design pattern where an organization over-specifies or over-engineers a system or facility to a degree of extreme luxury, making it entirely rigid, overly expensive, and unable to adapt to evolving operational needs.", source: "https://en.wikipedia.org/wiki/Taj_Mahal" },
@@ -171,6 +193,26 @@ function titleKey(title) {
   return title.replace(/['\u2019]/g, "");
 }
 
+function booksFor(title) {
+  if (typeof BOOKS === "undefined") return [];
+  return BOOKS.filter(function (book) {
+    return (book.entries || []).indexOf(title) !== -1;
+  }).sort(function (a, b) {
+    return a.year - b.year || String(a.title).localeCompare(String(b.title));
+  });
+}
+
+function revealHash() {
+  if (!location.hash) return;
+  var node = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (!node) return;
+  try {
+    node.scrollIntoView({ block: "start", behavior: "instant" });
+  } catch (err) {
+    node.scrollIntoView(true);
+  }
+}
+
 function renderFilters() {
   var tf = document.getElementById("type-filters");
   var df = document.getElementById("domain-filters");
@@ -203,8 +245,13 @@ function render() {
     .filter(function (e) { return state.type ? e.type === state.type : true; })
     .filter(function (e) { return state.domain ? e.domain === state.domain : true; })
     .map(function (e) {
+      var akaScore = 0;
+      (e.aka || []).forEach(function (name) {
+        akaScore = Math.max(akaScore, fuzzyScore(state.query, name.replace(/[\u2010-\u2015]/g, " ")));
+      });
       var score = Math.max(
         fuzzyScore(state.query, e.title),
+        akaScore,
         fuzzyScore(state.query, e.definition) * 0.99,
         fuzzyScore(state.query, e.type),
         fuzzyScore(state.query, e.domain)
@@ -219,16 +266,32 @@ function render() {
     var src = el("a", { class: "src", href: e.source, target: "_blank", rel: "noopener noreferrer" });
     src.textContent = "Authoritative Source ";
     src.appendChild(el("span", { "aria-hidden": "true", text: "→" }));
-    var card = el("li", { class: "card" }, [
+    var parts = [
       el("div", { class: "card-tags" }, [
         el("span", { class: "tag type", "data-type": e.type, text: "#" + e.type }),
         el("span", { class: "tag domain", "data-domain": e.domain, text: "#" + e.domain })
       ]),
-      el("h3", { text: e.title }),
-      el("p", { text: e.definition }),
-      src
-    ]);
-    grid.appendChild(card);
+      el("h3", { text: e.title })
+    ];
+    if (e.aka && e.aka.length) {
+      parts.push(el("p", { class: "aka", text: "Sometimes known as: " + e.aka.join(", ") }));
+    }
+    parts.push(el("p", { text: e.definition }));
+    var related = booksFor(e.title);
+    if (related.length) {
+      var list = el("ul", { class: "further-list" });
+      related.forEach(function (book) {
+        var link = el("a", { href: "books.html#book-" + slugify(book.title) });
+        link.textContent = book.title;
+        list.appendChild(el("li", {}, [link]));
+      });
+      parts.push(el("div", { class: "further" }, [
+        el("p", { class: "further-label", text: "Further reading" }),
+        list
+      ]));
+    }
+    parts.push(src);
+    grid.appendChild(el("li", { class: "card", id: "entry-" + slugify(e.title) }, parts));
   });
 
   empty.hidden = results.length > 0;
@@ -256,6 +319,9 @@ document.getElementById("site-search").addEventListener("input", function (e) {
 });
 
 render();
+revealHash();
+window.addEventListener("load", revealHash);
+window.addEventListener("hashchange", revealHash);
 </script>
 </body>
 </html>
