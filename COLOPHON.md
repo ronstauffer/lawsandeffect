@@ -10,14 +10,14 @@ How this repository was made: which tools did the work, where they ran, what eac
 |---|---|
 | Project | Laws & Effects |
 | Convention | [COLOPHON.md](https://colophon.md) v1.3 |
-| Primary builder | Multiple: Gemini 4 Argon (owner-confirmed early architecture and content work); Vibe by Mistral AI (original site implementation, style guide, agent documentation); GitHub Copilot (documented later redesign attempt and colophon work); Cursor cloud agent (2026-11-17 content batch and Paradox type) |
+| Primary builder | Multiple: Gemini 4 Argon (owner-confirmed early architecture and content work); Vibe by Mistral AI (original site implementation, style guide, agent documentation); GitHub Copilot (documented later redesign attempt and colophon work); Cursor cloud agent (2026-11-17 content batch and Paradox type; 2026-12-10 aliases, entries, and Books page) |
 | Surface | Google Cloud Infrastructure (browser/cloud), Vibe chat workspace (browser), GitHub hosted agent, Cursor cloud agent (hosted agent); Claude Code cloud session and Claude Code CLI for colophon work |
 | Model / mode | Gemini 4 Argon / Argon 4 (Experimental Reasoning Engine), Owner-confirmed (as recorded by an earlier agent); GLM 5.3 (Vibe), agentic with GitHub connector and canvas artifacts, self-reported by Vibe (no commit trailer names a model); Copilot model and setting Unknown; Grok 4.7 (Cursor), as identified in that session, setting Unknown; Claude Opus 5.5 (Claude Code colophon work), shown by the tool, setting Unknown |
 | Editor | None recorded for the AI sessions; Unknown for the work done from a local clone (merge `e8c3523`) |
 | Review | AI. Unknown for the site code (no code review is recorded in Git history). AI: Claude Code checked this colophon against Git history on 2026-11-05. Vibe's WCAG 2.2 AA contrast check of the palette is self-reported. Review by a Grok bot is not established. Human sign-off pending Ron Stauffer. Pull requests #1 and #2 were merged through GitHub under the owner's account (merges `6543e6d` and `126ed13`); whether a code review came before those merges is not recorded |
 | Directed by | Ron Stauffer, based on the direct requests in the working conversations |
 | Human owner | Ron Stauffer: concept, branding, seed database, approvals |
-| Era | 2026-11-02 to 2026-11-22 (UTC) |
+| Era | 2026-11-02 to 2026-12-10 (UTC) |
 | Status | Active |
 
 ## How the work was done
@@ -28,6 +28,7 @@ The concept, branding, micro-card-grid UX, dual-axis filtering specification, an
 
 | Date | Builder | Role | Surface | Model / mode | Contribution | Evidence |
 |---|---|---|---|---|---|---|
+| 2026-12-10 | Cursor cloud agent (Grok 4.7) | built | Cursor cloud agent | Grok 4.7, as identified in the session; setting Unknown | Added optional aka aliases, seven entries, a Books page, and per-entry further reading. Prepared as a pull request for review; not merged and not pushed to `main`. | This commit (`git log -- index.html books.js books.html COLOPHON.md`) |
 | 2026-11-22 | Code Monkey (Grok Bot) | built | Grok Bot desktop app, hosted agent | Unknown | Upgraded COLOPHON.md to [COLOPHON.md](https://colophon.md) v1.3 and added the self-contained Colophon snippet to AGENTS.md (replaced the older Colophon snippet in the existing AGENTS.md). Review of this change is pending Ron. Local session logs were not checked. | this pull request |
 | 2026-11-21 | Vibe (Mistral AI) | reviewed | Vibe chat workspace (browser) | Unknown | Verified COLOPHON.md v1.2.4 compliance; corrected Era date to 2026-11-21 UTC to include commit `3ff5c54` (authored 2026-11-20 22:26:20 -0700 = 2026-11-21 05:26:20 UTC). No site code changed. | This commit (`git log -- COLOPHON.md`) |
 | 2026-11-20 | Claude Code (Anthropic) | built | Claude Code CLI on the owner's computer | Claude Opus 5.5, shown by the tool; setting Unknown; auto mode | Upgraded this file from the v1.1.2 format to v1.2.4: added the `Convention` row, extended the Snapshot for later builders, added the rows for the two pull-request merges, and added the corrections below. Added the Colophon snippet to `AGENTS.md`. No site code changed. | The commit that adds this row (`git log -- COLOPHON.md AGENTS.md`) |
@@ -57,6 +58,10 @@ The concept, branding, micro-card-grid UX, dual-axis filtering specification, an
 - Added **Gell-Mann Amnesia Effect** entry with definition and authoritative source (Michael Crichton's 2002 speech "Why Speculate?" via Ritholtz.com).
 - Updated **Mandela Effect** source from Wikipedia's False Memory page to Britannica (https://www.britannica.com/science/Mandela-effect) for improved authority.
 - MatPat Effect and Taj Mahal Effect definitions appear to be owner-coined neologisms; currently retain provisional Wikipedia links pending owner-supplied authoritative sources.
+
+## Content batch (2026-12-10)
+
+Prepared for Ron Stauffer's review and not merged. Optional `aka` on entries, seven new entries (44 to 51), `books.html`, and `books.js` as the single book list. Cards with a related book show Further reading, and entry anchors are `entry-` plus a slug from `books.js`. Samuelson's 1938 Economica paper is cited on Revealed Preference and is not in `BOOKS`, because it is a paper. No titles were renamed. The pull request records the book list, the books considered and left off, and the title-audit suggestions.
 
 ## Content batch (2026-11-17)
 
