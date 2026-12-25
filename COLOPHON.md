@@ -14,7 +14,7 @@ How this repository was made: which tools did the work, where they ran, what eac
 | Surface | Google Cloud Infrastructure (browser/cloud), Vibe chat workspace (browser), GitHub hosted agent, Cursor cloud agent (hosted agent); Claude Code cloud session and Claude Code CLI for colophon work |
 | Model / mode | Gemini 4 Argon / Argon 4 (Experimental Reasoning Engine), Owner-confirmed (as recorded by an earlier agent); GLM 5.3 (Vibe), agentic with GitHub connector and canvas artifacts, self-reported by Vibe (no commit trailer names a model); Copilot model and setting Unknown; Grok 4.7 (Cursor), as identified in that session, setting Unknown; Claude Opus 5.5 (Claude Code colophon work), shown by the tool, setting Unknown |
 | Editor | None recorded for the AI sessions; Unknown for the work done from a local clone (merge `e8c3523`) |
-| Review | AI. Unknown for the site code (no code review is recorded in Git history). AI: Claude Code checked this colophon against Git history on 2026-11-05. Vibe's WCAG 2.2 AA contrast check of the palette is self-reported. Review by a Grok bot is not established. Human sign-off pending Ron Stauffer. Pull requests #1 and #2 were merged through GitHub under the owner's account (merges `6543e6d` and `126ed13`); whether a code review came before those merges is not recorded |
+| Review | Grok Bot reviewed the site and the proposed Books page on 2026-12-25 UTC. Claude Code checked this colophon against Git history on 2026-11-05. Vibe's WCAG 2.2 AA contrast check of the palette is self-reported. Human sign-off pending Ron Stauffer. Pull requests #1 and #2 were merged through GitHub under the owner's account (merges `6543e6d` and `126ed13`); whether a code review came before those merges is not recorded |
 | Directed by | Ron Stauffer, based on the direct requests in the working conversations |
 | Human owner | Ron Stauffer: concept, branding, seed database, approvals |
 | Era | 2026-11-02 to 2026-11-22 (UTC) |
@@ -25,6 +25,14 @@ How this repository was made: which tools did the work, where they ran, what eac
 The concept, branding, micro-card-grid UX, dual-axis filtering specification, and the seed database of entries with concise definitions were established by Ron Stauffer, with early architectural design and concept mapping in a Gemini 4 Argon session on 2026-11-02 (owner-confirmed). The same day, in a Vibe (Mistral AI) chat workspace, the agent connected the private repository via the Mistral GitHub App, produced a reviewed visual style guide with programmatically verified WCAG 2.2 AA contrast, validated search/filter behavior in a React prototype, and pushed the production single-file app plus `AGENTS.md` and an updated `README.md` ([commit `28e0313`](https://github.com/ronstauffer/lawsandeffect/commit/28e031376395ec9f72c25ab8112fe342e182d214)). Later that day, GitHub Copilot applied a colophon-inspired redesign of `index.html` ([commit `a847f09`](https://github.com/ronstauffer/lawsandeffect/commit/a847f09e806f5b3b21bdb8fc87905b63deda3ea4)) and then reverted it to the pre-redesign version ([commit `b3c0d09`](https://github.com/ronstauffer/lawsandeffect/commit/b3c0d09d)) — the Vibe implementation is the live version. On 2026-11-03, Vibe pushed this `COLOPHON.md` ([commit `920260b`](https://github.com/ronstauffer/lawsandeffect/commit/920260bbe533bb124a3639c89204639584bf812d)) in error overwriting the prior colophon without checking current repository state, then recovered the prior version from commit `323d6e66` and merged it with this corrected history. Later on 2026-11-03, Vibe added the Gell-Mann Amnesia Effect entry with authoritative source, updated the Mandela Effect source to Britannica, and updated `COLOPHON.md` with research notes ([commit `5cfe508`](https://github.com/ronstauffer/lawsandeffect/commit/5cfe508)). The exact Copilot model and setting are Unknown.
 
 ## Builder history (newest first)
+
+### Validation and CI
+
+| Date (UTC) | Builder | Role | Surface | Model / mode | Contribution | Evidence |
+|---|---|---|---|---|---|---|
+| 2026-12-25 | Grok Bot | built and reviewed | Codex desktop app | GPT-6 (self-reported), setting Unknown, agent mode | Directed by Ron Stauffer. Reviewed the entries and Books page in [PR #4](https://github.com/ronstauffer/lawsandeffect/pull/4) and added local site validation and GitHub Actions checks. | This pull request |
+
+### Site and documentation
 
 | Date | Builder | Role | Surface | Model / mode | Contribution | Evidence |
 |---|---|---|---|---|---|---|
