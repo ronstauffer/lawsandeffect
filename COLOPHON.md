@@ -17,7 +17,7 @@ How this repository was made: which tools did the work, where they ran, what eac
 | Review | AI. Unknown for the site code (no code review is recorded in Git history). AI: Claude Code checked this colophon against Git history on 2026-11-05. Vibe's WCAG 2.2 AA contrast check of the palette is self-reported. Review by a Grok bot is not established. Human sign-off pending Ron Stauffer. Pull requests #1 and #2 were merged through GitHub under the owner's account (merges `6543e6d` and `126ed13`); whether a code review came before those merges is not recorded |
 | Directed by | Ron Stauffer, based on the direct requests in the working conversations |
 | Human owner | Ron Stauffer: concept, branding, seed database, approvals |
-| Era | 2026-11-02 to 2026-12-10 (UTC) |
+| Era | 2026-11-02 to 2026-12-25 (UTC) |
 | Status | Active |
 
 ## How the work was done
@@ -28,6 +28,7 @@ The concept, branding, micro-card-grid UX, dual-axis filtering specification, an
 
 | Date | Builder | Role | Surface | Model / mode | Contribution | Evidence |
 |---|---|---|---|---|---|---|
+| 2026-12-25 | Cursor cloud agent (Grok 4.7) | built | Cursor cloud agent, launched by Grok Bot | Grok 4.7, as identified in the session; setting Unknown | Fixed mobile hash-scroll so entry headings land below the sticky header, and guarded malformed hash fragments on both pages. Directed by Ron Stauffer. Prepared on the existing pull request for review; not merged. | This commit (`git log -- index.html books.html COLOPHON.md`) |
 | 2026-12-10 | Cursor cloud agent (Grok 4.7) | built | Cursor cloud agent | Grok 4.7, as identified in the session; setting Unknown | Added optional aka aliases, seven entries, a Books page, and per-entry further reading. Prepared as a pull request for review; not merged and not pushed to `main`. | This commit (`git log -- index.html books.js books.html COLOPHON.md`) |
 | 2026-11-22 | Code Monkey (Grok Bot) | built | Grok Bot desktop app, hosted agent | Unknown | Upgraded COLOPHON.md to [COLOPHON.md](https://colophon.md) v1.3 and added the self-contained Colophon snippet to AGENTS.md (replaced the older Colophon snippet in the existing AGENTS.md). Review of this change is pending Ron. Local session logs were not checked. | this pull request |
 | 2026-11-21 | Vibe (Mistral AI) | reviewed | Vibe chat workspace (browser) | Unknown | Verified COLOPHON.md v1.2.4 compliance; corrected Era date to 2026-11-21 UTC to include commit `3ff5c54` (authored 2026-11-20 22:26:20 -0700 = 2026-11-21 05:26:20 UTC). No site code changed. | This commit (`git log -- COLOPHON.md`) |

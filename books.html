@@ -11,6 +11,7 @@
     --bg: #FAFAF7; --surface: #FFFFFF; --ink: #1A1A2E; --ink-soft: #55556B;
     --line: #E6E6DE; --accent: #4338CA;
     --law: #B91C1C; --effect: #0E7490; --principles: #4D7C0F; --concept: #7C3AED; --paradox: #92400E;
+    --header-offset: 6.5rem;
   }
   * { box-sizing: border-box; margin: 0; }
   html { scroll-behavior: smooth; }
@@ -33,8 +34,8 @@
   .lede { font-size: 16px; color: var(--ink-soft); max-width: 40rem; margin-bottom: 8px; }
   .count { font-size: 13px; color: var(--ink-soft); margin-bottom: 16px; }
   .count strong { color: var(--ink); }
-  .book-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 16px; max-width: 760px; }
-  .book { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 2px rgba(26,26,46,.04); scroll-margin-top: 6.5rem; }
+  .book-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 16px; max-width: 760px; scroll-margin-top: calc(var(--header-offset) + 0.75rem); }
+  .book { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 2px rgba(26,26,46,.04); scroll-margin-top: calc(var(--header-offset) + 0.75rem); }
   .book h2 { font-family: Georgia, serif; font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
   .byline { font-size: 14px; font-weight: 600; }
   .note { font-family: Georgia, serif; font-size: 15.5px; color: var(--ink-soft); }
@@ -118,9 +119,28 @@ function renderBooks() {
   count.appendChild(document.createTextNode(books.length === 1 ? " book" : " books"));
 }
 
+function syncHeaderOffset() {
+  var header = document.querySelector(".site-header");
+  if (!header) return;
+  document.documentElement.style.setProperty(
+    "--header-offset",
+    Math.ceil(header.getBoundingClientRect().height) + "px"
+  );
+}
+
+function hashTargetId() {
+  if (!location.hash || location.hash === "#") return "";
+  try {
+    return decodeURIComponent(location.hash.slice(1));
+  } catch (err) {
+    return location.hash.slice(1);
+  }
+}
+
 function revealHash() {
-  if (!location.hash) return;
-  var node = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  var id = hashTargetId();
+  if (!id) return;
+  var node = document.getElementById(id);
   if (!node) return;
   try {
     node.scrollIntoView({ block: "start", behavior: "instant" });
@@ -130,9 +150,22 @@ function revealHash() {
 }
 
 renderBooks();
+syncHeaderOffset();
 revealHash();
-window.addEventListener("load", revealHash);
+window.addEventListener("load", function () {
+  syncHeaderOffset();
+  revealHash();
+});
 window.addEventListener("hashchange", revealHash);
+window.addEventListener("resize", function () {
+  syncHeaderOffset();
+  revealHash();
+});
+if (window.ResizeObserver) {
+  new ResizeObserver(function () {
+    syncHeaderOffset();
+  }).observe(document.querySelector(".site-header"));
+}
 </script>
 </body>
 </html>
