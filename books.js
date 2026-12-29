@@ -49,6 +49,14 @@ var BOOKS = [
     entries: ["Pascal's Wager"]
   },
   {
+    title: "Predictably Irrational: The Hidden Forces That Shape Our Decisions",
+    author: "Dan Ariely",
+    year: 2008,
+    note: "Describes the zero-price effect and the decoy effect, including The Economist subscription offer in which a print-only option made the print-and-web bundle look like a bargain.",
+    link: "https://en.wikipedia.org/wiki/Predictably_Irrational",
+    entries: ["Decoy Effect", "Zero-Price Effect"]
+  },
+  {
     title: "Profiles of the Future: An Inquiry into the Limits of the Possible",
     author: "Arthur C. Clarke",
     year: 1962,
@@ -121,12 +129,36 @@ var BOOKS = [
     entries: ["Paradox of Choice"]
   },
   {
+    title: "The Presentation of Self in Everyday Life",
+    author: "Erving Goffman",
+    year: 1959,
+    note: "Sets out dramaturgical analysis: a front region performed for an audience and a back region kept out of view. First published in Scotland in 1956; the 1959 U.S. edition is the one usually cited.",
+    link: "https://en.wikipedia.org/wiki/The_Presentation_of_Self_in_Everyday_Life",
+    entries: ["Dramaturgy (Front Stage and Back Stage)"]
+  },
+  {
     title: "The Thing: Why I Am a Catholic",
     author: "G. K. Chesterton",
     year: 1929,
     note: "The chapter The Drift from Domesticity is the source of the principle later called Chesterton's Fence.",
     link: "https://en.wikipedia.org/wiki/Chesterton%27s_fence",
     entries: ["Chesterton's Fence"]
+  },
+  {
+    title: "Theory of Games and Economic Behavior",
+    author: "John von Neumann and Oskar Morgenstern",
+    year: 1944,
+    note: "The 1944 book that founded modern game theory and gives a systematic treatment of zero-sum games.",
+    link: "https://en.wikipedia.org/wiki/Theory_of_Games_and_Economic_Behavior",
+    entries: ["Zero-Sum Game"]
+  },
+  {
+    title: "Thinking, Fast and Slow",
+    author: "Daniel Kahneman",
+    year: 2011,
+    note: "Kahneman's book-length treatment of the anchoring effect and the availability heuristic from his work with Amos Tversky.",
+    link: "https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow",
+    entries: ["Anchoring Effect", "Availability Heuristic"]
   },
   {
     title: "Über das Gedächtnis",
